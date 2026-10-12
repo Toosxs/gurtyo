@@ -53,9 +53,10 @@ def show_cart():
 
     print("In total:", price_format(total))
 
+
 def show_bought_items():
     print("\n--- BOUGHT ITEMS ---")
-    print("--- ACCOUNT:", Player["Name"],"---")
+    print("--- ACCOUNT:", Player["Name"], "---")
 
     if len(Bought_Items) == 0:
         print("You haven't bought anything yet, noob")
@@ -67,6 +68,7 @@ def show_bought_items():
         quantity = item[2]
 
         print(name + ", -", quantity, "quantity -", price_format(price * quantity))
+
 
 def add():
     catalog()
@@ -85,7 +87,6 @@ def add():
         return
 
     if quantity <= product[2]:
-
         product[2] -= quantity
 
         cart.append([
@@ -97,6 +98,7 @@ def add():
         print("Item added")
     else:
         print("Out of stock")
+
 
 def remove():
     show_cart()
@@ -139,12 +141,9 @@ def buy():
         print("Not enough money, noob")
         return
 
-
-
     answer = input("Buy? yes/nope: ")
 
     if answer == "yes":
-
         Player["UAH"] -= total
 
         for item in cart:
@@ -160,7 +159,6 @@ def buy():
     else:
         for item in cart:
             for product in products:
-
                 if item[0] == product[0]:
                     product[2] += item[2]
 
@@ -169,26 +167,24 @@ def buy():
         print("Purchase cancelled")
         print("Items returned to stock")
 
+
 # ADD MONEY IDK
 def add_money():
-
     money = int(input("How much money do you want to add? "))
-
 
     if money > 0:
         Player["UAH"] += money
-
         print("Money Added")
         print("Your money:", price_format(Player["UAH"]))
     else:
         print("You must add more than 0")
+
 
 def admin():
     login = input("Login: ")
     password = input("Password: ")
 
     if login == ADMIN_LOGIN and password == ADMIN_PASSWORD:
-
         print("\n--- ADMIN ---")
 
         for product in products:
@@ -198,56 +194,58 @@ def admin():
                 product[2],
                 "quantity"
             )
-
     else:
         print("Wrong login or password")
 
-Player["Name"] = input("What's your name?: ")
-print("Hi,", Player["Name"])
 
-while True:
-    print("\n--- SHOP ---")
-    print(price_format(Player["UAH"]))
+def main():
+    Player["Name"] = input("What's your name?: ")
+    print("Hi,", Player["Name"])
 
-    print("\n1 - Catalog")
-    print("2 - Add to cart")
-    print("3 - Cart")
-    print("4 - Remove from cart")
-    print("5 - Buy")
-    print("6 - Bought Items")
-    print("7 - Add money")
-    print("8 - Admin")
-    print("0 - Exit")
+    while True:
+        print("\n--- SHOP ---")
+        print(price_format(Player["UAH"]))
 
-    choice = input("Вибір: ")
+        print("\n1 - Catalog")
+        print("2 - Add to cart")
+        print("3 - Cart")
+        print("4 - Remove from cart")
+        print("5 - Buy")
+        print("6 - Bought Items")
+        print("7 - Add money")
+        print("8 - Admin")
+        print("0 - Exit")
 
-    if choice == "1":
-        catalog()
+        choice = input("Вибір: ")
 
-    elif choice == "2":
-        add()
+        if choice == "1":
+            catalog()
 
-    elif choice == "3":
-        show_cart()
+        elif choice == "2":
+            add()
 
-    elif choice == "4":
-        remove()
+        elif choice == "3":
+            show_cart()
 
-    elif choice == "5":
-        buy()
+        elif choice == "4":
+            remove()
 
-    elif choice == "6":
-        show_bought_items()
+        elif choice == "5":
+            buy()
 
-    elif choice == "7":
-        add_money()
+        elif choice == "6":
+            show_bought_items()
 
-    elif choice == "8":
-        admin()
+        elif choice == "7":
+            add_money()
 
-    elif choice == "0":
-        print("bye noob")
-        break
+        elif choice == "8":
+            admin()
 
-    else:
-        print("wth? what did you send bro")
+        elif choice == "0":
+            print("bye noob")
+            break
+
+        else:
+            print("wth? what did you send bro")
+main()
