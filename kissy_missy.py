@@ -248,4 +248,6 @@ def main():
 
         else:
             print("wth? what did you send bro")
-main()
+            
+if __name__ == "__main__":
+    main()
